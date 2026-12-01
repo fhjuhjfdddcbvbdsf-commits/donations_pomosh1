@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Пожертвования</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #1a1a2e;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      max-width: 420px;
+      width: 100%;
+      overflow: hidden;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 36px 28px 28px;
+      text-align: center;
+    }
+
+    .header .icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 15px;
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+
+    .content {
+      padding: 28px;
+    }
+
+    .bank-info {
+      background: #f8f9ff;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 1px solid #e8eaf6;
+    }
+
+    .bank-info .label {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .bank-info .value {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1a1a2e;
+      word-break: break-all;
+    }
+
+    .card-number {
+      background: linear-gradient(135deg, #f0f4ff 0%, #faf5ff 100%);
+      border: 2px dashed #667eea;
+      border-radius: 16px;
+      padding: 22px 16px;
+      text-align: center;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .card-number .label {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .card-number .number {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #4f46e5;
+      font-family: 'SF Mono', 'Roboto Mono', monospace;
+      margin-bottom: 14px;
+      user-select: all;
+    }
+
+    .copy-btn {
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .copy-btn:hover {
+      background: #5a6fd6;
+      transform: translateY(-1px);
+    }
+
+    .copy-btn:active {
+      transform: translateY(0);
+    }
+
+    .copy-btn.copied {
+      background: #10b981;
+    }
+
+    .thanks {
+      text-align: center;
+      padding-top: 8px;
+    }
+
+    .thanks p {
+      font-size: 15px;
+      color: #4b5563;
+      line-height: 1.6;
+      margin-bottom: 6px;
+    }
+
+    .thanks .hearts {
+      font-size: 22px;
+      margin-top: 10px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 16px 28px 24px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #10b981;
+      color: white;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <span class="icon">🙏</span>
+      <h1>Поддержать проект</h1>
+      <p>Любая сумма очень важна и поможет продолжать работу. Спасибо за вашу доброту!</p>
+    </div>
+
+    <div class="content">
+      <div class="bank-info">
+        <div class="label">Банк</div>
+        <div class="value">Тинькофф Банк</div>
+      </div>
+
+      <div class="card-number">
+        <div class="label">Номер карты для перевода</div>
+        <div class="number" id="cardNumber">2200 3961 0552 2904</div>
+        <button class="copy-btn" onclick="copyCard()" id="copyBtn">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          Скопировать номер
+        </button>
+      </div>
+
+      <div class="thanks">
+        <p>Спасибо большое, что помогаете!</p>
+        <p>Каждый рубль имеет значение ❤️</p>
+        <div class="hearts">🙏 ❤️ 🙏</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Переводы принимаются на карту Тинькофф
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Номер карты скопирован!</div>
+
+  <script>
+    function copyCard() {
+      const number = '2200396105522904';
+      navigator.clipboard.writeText(number).then(() => {
+        const btn = document.getElementById('copyBtn');
+        const toast = document.getElementById('toast');
+        
+        btn.classList.add('copied');
+        btn.innerHTML = `
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          Скопировано!
+        `;
+        
+        toast.classList.add('show');
+        
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = `
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Скопировать номер
+          `;
+          toast.classList.remove('show');
+        }, 2000);
+      }).catch(err => {
+        // Fallback for older browsers
+        const textArea = document.createElement('textarea');
+        textArea.value = number;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        alert('Номер карты скопирован: ' + number);
+      });
+    }
+  </script>
+</body>
+</html>
